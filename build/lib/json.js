@@ -31,17 +31,17 @@ __export(json_exports, {
   parseJSON: () => parseJSON
 });
 module.exports = __toCommonJS(json_exports);
-var import_logging = require("../lib/logging");
-var import_store = __toESM(require("../app/store"));
+var import_logging = require("./logging.js");
+var import_store = __toESM(require("../app/store.js"));
 function parseJSON(val) {
   const { adapter } = import_store.default;
   try {
-    return val ? { ob: JSON.parse(val), isValidJson: true } : { ob: val != null ? val : "", isValidJson: false };
+    return val ? { ob: JSON.parse(val), isValidJson: true } : { ob: val ?? "", isValidJson: false };
   } catch (e) {
     if (adapter) {
       import_logging.errorLogger.send({ title: "Error parseJSON:", e });
     }
-    return { ob: val != null ? val : "", isValidJson: false };
+    return { ob: val ?? "", isValidJson: false };
   }
 }
 // Annotate the CommonJS export names for ESM import in node:

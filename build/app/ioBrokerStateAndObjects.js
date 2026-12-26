@@ -34,10 +34,10 @@ __export(ioBrokerStateAndObjects_exports, {
   setDeviceNameInObject: () => setDeviceNameInObject
 });
 module.exports = __toCommonJS(ioBrokerStateAndObjects_exports);
-var import_store = __toESM(require("../app/store"));
-var import_logging = require("../lib/logging");
-var import_createStates = require("../app/createStates");
-var import_state = require("../lib/state");
+var import_store = __toESM(require("./store.js"));
+var import_logging = require("../lib/logging.js");
+var import_createStates = require("./createStates.js");
+var import_state = require("../lib/state.js");
 const setDeviceNameInObject = async (index, val) => {
   const pathArray = [import_store.default.getAlexaTimerVisInstance(), index];
   const { adapter } = import_store.default;
@@ -73,10 +73,7 @@ const initStateCreation = async () => {
   await (0, import_createStates.createStates)(4);
 };
 const isAlexaTimerVisResetButton = (state, id) => (0, import_state.isIobrokerValue)(state) && id.includes(".Reset");
-const getIndexFromId = (id) => {
-  var _a, _b;
-  return (_b = (_a = id.split(".")) == null ? void 0 : _a[2]) != null ? _b : "";
-};
+const getIndexFromId = (id) => id.split(".")?.[2] ?? "";
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   getIndexFromId,

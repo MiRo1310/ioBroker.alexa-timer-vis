@@ -33,14 +33,14 @@ __export(main_exports, {
 });
 module.exports = __toCommonJS(main_exports);
 var utils = __toESM(require("@iobroker/adapter-core"));
-var import_logging = require("./lib/logging");
-var import_reset = require("./app/reset");
-var import_timer_data = require("./config/timer-data");
-var import_timer = require("./app/timer");
-var import_store = __toESM(require("./app/store"));
-var import_write_state = require("./app/write-state");
-var import_ioBrokerStateAndObjects = require("./app/ioBrokerStateAndObjects");
-var import_subscribeStates = require("./app/subscribeStates");
+var import_logging = require("./lib/logging.js");
+var import_reset = require("./app/reset.js");
+var import_timer_data = require("./config/timer-data.js");
+var import_timer = require("./app/timer.js");
+var import_store = __toESM(require("./app/store.js"));
+var import_write_state = require("./app/write-state.js");
+var import_ioBrokerStateAndObjects = require("./app/ioBrokerStateAndObjects.js");
+var import_subscribeStates = require("./app/subscribeStates.js");
 let timeout_1;
 class AlexaTimerVis extends utils.Adapter {
   static instance;
@@ -57,12 +57,11 @@ class AlexaTimerVis extends utils.Adapter {
     AlexaTimerVis.instance = this;
   }
   async onReady() {
-    var _a;
     try {
       if (this.adapterConfig && "_id" in this.adapterConfig) {
         import_store.default.init({
           adapter: this,
-          alexaTimerVisInstance: (_a = this.adapterConfig) == null ? void 0 : _a._id.replace("system.adapter.", ""),
+          alexaTimerVisInstance: this.adapterConfig?._id.replace("system.adapter.", ""),
           ...this.config
         });
       } else {

@@ -33,13 +33,13 @@ __export(timer_exports, {
   getTimerByIndex: () => getTimerByIndex
 });
 module.exports = __toCommonJS(timer_exports);
-var import_logging = require("../lib/logging");
-var import_store = __toESM(require("../app/store"));
-var import_timer_data = require("../config/timer-data");
-var import_ioBrokerStateAndObjects = require("../app/ioBrokerStateAndObjects");
-var import_string = require("../lib/string");
-var import_state = require("../lib/state");
-var import_time = require("../lib/time");
+var import_logging = require("../lib/logging.js");
+var import_store = __toESM(require("./store.js"));
+var import_timer_data = require("../config/timer-data.js");
+var import_ioBrokerStateAndObjects = require("./ioBrokerStateAndObjects.js");
+var import_string = require("../lib/string.js");
+var import_state = require("../lib/state.js");
+var import_time = require("../lib/time.js");
 class Timer {
   timerIndex;
   inputDeviceName;
@@ -278,10 +278,9 @@ function getTimerByIndex(timerIndex) {
   return import_timer_data.obj.timers[timerIndex];
 }
 function getTimerById(id) {
-  var _a;
   const timerList = Object.keys(import_timer_data.obj.timers);
   const timerIndex = timerList.find((value) => import_timer_data.obj.timers[value].getTimerId() === id);
-  return timerIndex ? (_a = import_timer_data.obj.timers) == null ? void 0 : _a[timerIndex] : void 0;
+  return timerIndex ? import_timer_data.obj.timers?.[timerIndex] : void 0;
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {

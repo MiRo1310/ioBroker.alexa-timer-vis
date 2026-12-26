@@ -21,10 +21,10 @@ __export(store_exports, {
   default: () => store_default
 });
 module.exports = __toCommonJS(store_exports);
-var import_timer_add = require("../app/timer-add");
-var import_timer = require("../app/timer");
-var import_timer_data = require("../config/timer-data");
-var import_json = require("../lib/json");
+var import_timer_add = require("./timer-add.js");
+var import_timer = require("./timer.js");
+var import_timer_data = require("../config/timer-data.js");
+var import_json = require("../lib/json.js");
 class Store {
   adapter;
   valHourForZero;
@@ -127,7 +127,7 @@ class Store {
     if (!this.localeActiveTimerList[deviceSerial]) {
       this.localeActiveTimerList[deviceSerial] = [];
     }
-    const newestTimer = activeTimerLists == null ? void 0 : activeTimerLists.find((t) => !this.includesActiveTimerId(t.id, deviceSerial));
+    const newestTimer = activeTimerLists?.find((t) => !this.includesActiveTimerId(t.id, deviceSerial));
     if (newestTimer) {
       this.localeActiveTimerList[deviceSerial].push({ ...newestTimer, deviceSerialNumber: deviceSerial });
       return newestTimer;
@@ -140,12 +140,11 @@ class Store {
    * @param serial - The serial number of the device.
    */
   getRemovedTimerId(activeTimerLists, serial) {
-    var _a, _b;
-    return (_b = (_a = this.localeActiveTimerList[serial]) == null ? void 0 : _a.find((activeList) => {
+    return this.localeActiveTimerList[serial]?.find((activeList) => {
       if (!activeTimerLists.some((t) => t.id === activeList.id)) {
         return activeList;
       }
-    })) == null ? void 0 : _b.id;
+    })?.id;
   }
   /**
    * Returns an active timer with a different trigger time by comparing the local active timer list with the provided active timer lists.
@@ -173,8 +172,7 @@ class Store {
    * @param serial - The serial number of the device.
    */
   removeActiveTimerId(id, serial) {
-    var _a;
-    this.localeActiveTimerList[serial] = (_a = this.localeActiveTimerList[serial]) == null ? void 0 : _a.filter((t) => t.id !== id);
+    this.localeActiveTimerList[serial] = this.localeActiveTimerList[serial]?.filter((t) => t.id !== id);
   }
   /**
    * Updates the triggerTime of a timer in the local active timer list.
@@ -184,8 +182,7 @@ class Store {
    * @param serial - The serial number of the device.
    */
   updateLocalActiveTimerTriggerTime(id, triggerTime, serial) {
-    var _a;
-    const localTimer = (_a = this.localeActiveTimerList[serial]) == null ? void 0 : _a.find((t) => t.id === id);
+    const localTimer = this.localeActiveTimerList[serial]?.find((t) => t.id === id);
     if (localTimer) {
       localTimer.triggerTime = triggerTime;
     }
@@ -197,14 +194,13 @@ class Store {
    * @param serial - The serial number of the device.
    */
   includesActiveTimerId(id, serial) {
-    var _a, _b;
-    return (_b = (_a = this.localeActiveTimerList[serial]) == null ? void 0 : _a.some((t) => t.id === id)) != null ? _b : false;
+    return this.localeActiveTimerList[serial]?.some((t) => t.id === id) ?? false;
   }
   isIdFromActiveTimerList(id) {
     return id.includes(".Timer.activeTimerList");
   }
   async activeTimeListChangedHandler(id, state) {
-    const stateValue = state == null ? void 0 : state.val;
+    const stateValue = state?.val;
     if (!this.isIdFromActiveTimerList(id) || !stateValue) {
       return;
     }

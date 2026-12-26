@@ -31,8 +31,8 @@ __export(reset_exports, {
   resetAllTimerValuesAndStateValues: () => resetAllTimerValuesAndStateValues
 });
 module.exports = __toCommonJS(reset_exports);
-var import_store = __toESM(require("../app/store"));
-var import_write_state = require("../app/write-state");
+var import_store = __toESM(require("./store.js"));
+var import_write_state = require("./write-state.js");
 async function resetAllTimerValuesAndStateValues() {
   await (0, import_write_state.writeStates)({ reset: true });
   import_store.default.adapter.setStateChanged("all_Timer.alive", false, true);

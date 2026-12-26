@@ -31,8 +31,8 @@ __export(createStates_exports, {
   createStates: () => createStates
 });
 module.exports = __toCommonJS(createStates_exports);
-var import_store = __toESM(require("../app/store"));
-var import_logging = require("../lib/logging");
+var import_store = __toESM(require("./store.js"));
+var import_logging = require("../lib/logging.js");
 const createStates = async (value) => {
   const { adapter } = import_store.default;
   try {
