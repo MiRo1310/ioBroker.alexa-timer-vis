@@ -57,12 +57,11 @@ class AlexaTimerVis extends utils.Adapter {
     AlexaTimerVis.instance = this;
   }
   async onReady() {
-    var _a;
     try {
       if (this.adapterConfig && "_id" in this.adapterConfig) {
         import_store.default.init({
           adapter: this,
-          alexaTimerVisInstance: (_a = this.adapterConfig) == null ? void 0 : _a._id.replace("system.adapter.", ""),
+          alexaTimerVisInstance: this.adapterConfig?._id.replace("system.adapter.", ""),
           ...this.config
         });
       } else {

@@ -74,9 +74,9 @@ function getDoubleIntValues(doubleInt, hour, minutes, seconds) {
     };
   }
   return {
-    hourString: (hour == null ? void 0 : hour.toString()) || "",
-    minutesString: (minutes == null ? void 0 : minutes.toString()) || "",
-    secondsString: (seconds == null ? void 0 : seconds.toString()) || ""
+    hourString: hour?.toString() || "",
+    minutesString: minutes?.toString() || "",
+    secondsString: seconds?.toString() || ""
   };
 }
 function includedSeconds(valSec, hourInSec, minutesInSec) {

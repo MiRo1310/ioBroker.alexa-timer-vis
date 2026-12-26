@@ -73,10 +73,7 @@ const initStateCreation = async () => {
   await (0, import_createStates.createStates)(4);
 };
 const isAlexaTimerVisResetButton = (state, id) => (0, import_state.isIobrokerValue)(state) && id.includes(".Reset");
-const getIndexFromId = (id) => {
-  var _a, _b;
-  return (_b = (_a = id.split(".")) == null ? void 0 : _a[2]) != null ? _b : "";
-};
+const getIndexFromId = (id) => id.split(".")?.[2] ?? "";
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   getIndexFromId,

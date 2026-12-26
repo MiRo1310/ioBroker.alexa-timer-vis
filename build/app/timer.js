@@ -278,10 +278,9 @@ function getTimerByIndex(timerIndex) {
   return import_timer_data.obj.timers[timerIndex];
 }
 function getTimerById(id) {
-  var _a;
   const timerList = Object.keys(import_timer_data.obj.timers);
   const timerIndex = timerList.find((value) => import_timer_data.obj.timers[value].getTimerId() === id);
-  return timerIndex ? (_a = import_timer_data.obj.timers) == null ? void 0 : _a[timerIndex] : void 0;
+  return timerIndex ? import_timer_data.obj.timers?.[timerIndex] : void 0;
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {

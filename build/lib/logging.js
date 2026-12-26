@@ -38,7 +38,7 @@ class ErrorLoggerClass {
   init() {
     const { adapter } = import_store.default;
     this.adapter = adapter;
-    if ((adapter == null ? void 0 : adapter.supportsFeature) && adapter.supportsFeature("PLUGINS")) {
+    if (adapter?.supportsFeature && adapter.supportsFeature("PLUGINS")) {
       const sentryInstance = adapter.getPluginInstance("sentry");
       if (sentryInstance) {
         this.Sentry = sentryInstance.getSentryObject();
@@ -54,13 +54,10 @@ class ErrorLoggerClass {
     this.iobrokerLogging(title, e);
   }
   sendErrorToSentry(e) {
-    var _a;
-    (_a = this.Sentry) == null ? void 0 : _a.captureException(e);
+    this.Sentry?.captureException(e);
   }
   sendMessageToSentry(title, level, infos, e) {
-    var _a;
-    (_a = this.Sentry) == null ? void 0 : _a.withScope((scope) => {
-      var _a2;
+    this.Sentry?.withScope((scope) => {
       scope.setLevel(level);
       for (const [label, value] of infos) {
         scope.setExtra(label, value);
@@ -68,23 +65,22 @@ class ErrorLoggerClass {
       if (e) {
         scope.setExtra("Exception", e);
       }
-      (_a2 = this.Sentry) == null ? void 0 : _a2.captureMessage(title, level);
+      this.Sentry?.captureMessage(title, level);
     });
   }
   iobrokerLogging(title, e) {
-    var _a, _b, _c;
-    if (!((_a = this.adapter) == null ? void 0 : _a.log)) {
+    if (!this.adapter?.log) {
       console.log(title, e);
       return;
     }
     this.adapter.log.error(title);
     this.adapter.log.error(`Error message: ${e.message}`);
     this.adapter.log.error(`Error stack: ${e.stack}`);
-    if (e == null ? void 0 : e.response) {
-      this.adapter.log.error(`Server response: ${(_b = e == null ? void 0 : e.response) == null ? void 0 : _b.status}`);
+    if (e?.response) {
+      this.adapter.log.error(`Server response: ${e?.response?.status}`);
     }
-    if (e == null ? void 0 : e.response) {
-      this.adapter.log.error(`Server status: ${(_c = e == null ? void 0 : e.response) == null ? void 0 : _c.statusText}`);
+    if (e?.response) {
+      this.adapter.log.error(`Server status: ${e?.response?.statusText}`);
     }
   }
 }
