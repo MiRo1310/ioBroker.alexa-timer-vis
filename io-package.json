@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "alexa-timer-vis",
-    "version": "3.0.3",
+    "version": "3.0.4",
     "news": {
+      "3.0.4": {
+        "en": "CHORE: Repository checker",
+        "de": "CHORE: Repository-Checker",
+        "ru": "CHORE: проверка репозитория",
+        "pt": "CHORE: Repository check",
+        "nl": "KARWEI: Controleur van de opslagplaats",
+        "fr": "CORVÉE : Vérificateur de dépôts",
+        "it": "CHORE: Repository Checker",
+        "es": "TAREA: Comprobador de repositorios",
+        "pl": "CHORE: Sprawdzanie repozytorium",
+        "uk": "CHORE: Перевірка сховища",
+        "zh-cn": "CHORE：存储库检查器"
+      },
       "3.0.3": {
         "en": "FIX: #295 Extend timer\nCHORE: Update dependencies",
         "de": "BEHOBEN: #295 Timer verlängern\nAUFGABE: Abhängigkeiten aktualisieren",
@@ -80,19 +93,6 @@
         "pl": "FEAT: Dodaj więcej informacji do raportów wartowniczych\nFIX: Błędy zgłaszane przez wartownika",
         "uk": "FEAT: Додати більше інформації до звітів\nFIX: Помилки, які повідомляються відправником",
         "zh-cn": "FEAT: 在哨兵报告增加更多信息\nFIX:哨兵报告的错误"
-      },
-      "2.2.0": {
-        "en": "FIX: #246 Error in time reset\nFIX: Wrong objects created\nFEAT: Add initial timer state",
-        "de": "FIX: #246 Fehler in der Zeitrückstellung\nFIX: Falsche Objekte erstellt\nFEAT: Anfangs-Timer-Zustand hinzufügen",
-        "ru": "FIX: #246 Ошибка сброса времени\nFIX: Неправильные объекты\nFEAT: Добавить начальное состояние таймера",
-        "pt": "FIX: # 246 Erro no tempo reset\nFIX: Objetos errados criados\nFEAT: Adicionar o estado inicial do timer",
-        "nl": "FIX: #246 Fout in tijdherstel\nFIX: Verkeerde objecten aangemaakt\nFEAT: Eerste timerstatus toevoegen",
-        "fr": "FIX: #246 Erreur lors de la réinitialisation du temps\nFIX : Les mauvais objets créés\nVIANDE: Ajouter l'état initial du minuteur",
-        "it": "FIX: #246 Errore nel ripristino del tempo\nFIX: Oggetti sbagliati creati\nFEAT: Aggiungere lo stato del timer iniziale",
-        "es": "FIX: #246 Error en el restablecimiento de tiempo\nFIX: objetos errados creados\nFEAT: Add initial timer state",
-        "pl": "FIX: # 246 Błąd w resecie czasu\nFIX: Utworzono niewłaściwe obiekty\nFEAT: Dodaj początkowy stan timera",
-        "uk": "FIX: #246 Помилка в часі скидання\nFIX: Створені об'єкти Wrong\nFEAT: Додати початковий стан таймера",
-        "zh-cn": "FIX: # 246 时间重置错误\nFIX: 创建错误的对象\nFEAT: 添加初始计时器状态"
       }
     },
     "titleLang": {

@@ -1,4 +1,8 @@
 # Older changes
+## 2.2.2 (2025-12-12)
+
+- FIX: Errors reported by sentry
+
 ## 2.2.1 (2025-12-11)
 
 - FEAT: Add more information to sentry reports
