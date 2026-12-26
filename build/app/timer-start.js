@@ -32,12 +32,12 @@ __export(timer_start_exports, {
   startTimer: () => startTimer
 });
 module.exports = __toCommonJS(timer_start_exports);
-var import_timer_data = require("../config/timer-data");
-var import_store = __toESM(require("../app/store"));
-var import_interval = require("../app/interval");
-var import_logging = require("../lib/logging");
-var import_time = require("../lib/time");
-var import_timer = require("../app/timer");
+var import_timer_data = require("../config/timer-data.js");
+var import_store = __toESM(require("./store.js"));
+var import_interval = require("./interval.js");
+var import_logging = require("../lib/logging.js");
+var import_time = require("../lib/time.js");
+var import_timer = require("./timer.js");
 const startTimer = async (newActiveTimer) => {
   try {
     const availableTimerIndex = getAvailableTimerIndex();

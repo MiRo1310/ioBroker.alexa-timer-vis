@@ -21,10 +21,10 @@ __export(store_exports, {
   default: () => store_default
 });
 module.exports = __toCommonJS(store_exports);
-var import_timer_add = require("../app/timer-add");
-var import_timer = require("../app/timer");
-var import_timer_data = require("../config/timer-data");
-var import_json = require("../lib/json");
+var import_timer_add = require("./timer-add.js");
+var import_timer = require("./timer.js");
+var import_timer_data = require("../config/timer-data.js");
+var import_json = require("../lib/json.js");
 class Store {
   adapter;
   valHourForZero;

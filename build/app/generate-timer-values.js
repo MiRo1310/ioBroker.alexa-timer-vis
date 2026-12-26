@@ -31,8 +31,8 @@ __export(generate_timer_values_exports, {
   generateTimerValues: () => generateTimerValues
 });
 module.exports = __toCommonJS(generate_timer_values_exports);
-var import_store = __toESM(require("../app/store"));
-var import_time = require("../lib/time");
+var import_store = __toESM(require("./store.js"));
+var import_time = require("../lib/time.js");
 const generateTimerValues = (timer) => {
   const sec = timer.calculatedSeconds;
   const endTime = timer.getOutputProperties().endTimeNumber;

@@ -34,10 +34,10 @@ __export(ioBrokerStateAndObjects_exports, {
   setDeviceNameInObject: () => setDeviceNameInObject
 });
 module.exports = __toCommonJS(ioBrokerStateAndObjects_exports);
-var import_store = __toESM(require("../app/store"));
-var import_logging = require("../lib/logging");
-var import_createStates = require("../app/createStates");
-var import_state = require("../lib/state");
+var import_store = __toESM(require("./store.js"));
+var import_logging = require("../lib/logging.js");
+var import_createStates = require("./createStates.js");
+var import_state = require("../lib/state.js");
 const setDeviceNameInObject = async (index, val) => {
   const pathArray = [import_store.default.getAlexaTimerVisInstance(), index];
   const { adapter } = import_store.default;

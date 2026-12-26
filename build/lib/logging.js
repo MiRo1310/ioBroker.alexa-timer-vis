@@ -31,7 +31,7 @@ __export(logging_exports, {
   errorLogger: () => errorLogger
 });
 module.exports = __toCommonJS(logging_exports);
-var import_store = __toESM(require("../app/store"));
+var import_store = __toESM(require("../app/store.js"));
 class ErrorLoggerClass {
   Sentry;
   adapter;
